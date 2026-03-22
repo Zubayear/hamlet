@@ -1,0 +1,27 @@
+type Query {
+  user(id: ID!): UserResponse
+  users: [UserResponse!]!
+}
+
+type Mutation {
+  createUser(createUserRequest: CreateUserRequest!): UserResponse!
+  updateUser(id: ID!, updateUserRequest: UpdateUserRequest!): UserResponse!
+  deleteUser(id: ID!): Boolean!
+}
+
+type UserResponse {
+  id: ID!
+  username: String!
+  email: String!
+  createdAt: String!
+}
+
+input CreateUserRequest {
+  username: String!
+  email: String!
+}
+
+input UpdateUserRequest {
+  username: String
+  email: String
+}

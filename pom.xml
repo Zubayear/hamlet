@@ -10,7 +10,7 @@
   </parent>
 
   <groupId>com.lucienvirecourt.hamlet</groupId>
-  <artifactId>hamlet</artifactId>
+  <artifactId>parent</artifactId>
   <version>0.0.1-SNAPSHOT</version>
 
   <properties>

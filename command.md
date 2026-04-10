@@ -1,5 +1,5 @@
 ```
-mvn clean install -DskipTests
+./mvnw clean install -DskipTests
 
-mvn spring-boot:run -pl bootstrap
+./mvnw spring-boot:run -pl bootstrap
 ```

@@ -1,22 +1,78 @@
-# Hamlet Backend (Hexagonal Architecture)
+# Hamlet Backend (Hexagonal Architecture Template)
 
 ## 📌 Overview
 
-This project is a **Kotlin + Spring Boot backend** built using **Hexagonal Architecture (Ports & Adapters)**.
+This repository is a **Kotlin + Spring Boot backend template** built using **Hexagonal Architecture (Ports & Adapters)**.
 
-The goal of this architecture is to:
+It is designed to be used as a **GitHub Template**, so you can quickly bootstrap new backend services with a clean, scalable structure.
 
-* Keep business logic independent of frameworks
-* Improve testability
-* Enable easy replacement of external systems (DB, APIs, UI)
+---
+
+## 🚀 Getting Started (Using This Template)
+
+### 1. Create a New Repository
+
+Click **"Use this template"** on GitHub and create your new project.
+
+---
+
+### 2. Run Setup Script
+
+After cloning your new repository:
+
+```bash
+chmod +x scripts/setup.sh
+./scripts/setup.sh
+```
+
+---
+
+### 3. Provide Required Inputs
+
+The script will ask for:
+
+* **Project name** (e.g. `order-service`)
+* **Base package** (e.g. `com.yourcompany.orderservice`)
+
+---
+
+### 4. What the Script Does
+
+✅ Renames:
+
+* Project (`hamlet` → your project name)
+
+✅ Updates:
+
+* `pom.xml` (artifactId, name)
+* `README.md`
+* Kotlin package declarations
+
+✅ Refactors:
+
+* Package structure
+  (`com.lucienvirecourt.hamlet` → your package)
+
+✅ Cleans:
+
+* Removes template setup script after execution
+
+---
+
+### 5. Next Steps
+
+```bash
+./mvnw clean install
+./mvnw spring-boot:run -pl bootstrap
+```
 
 ---
 
 ## 🧱 Architecture
 
-This project follows a **layered hexagonal structure**:
+This project follows **Hexagonal Architecture**:
 
-```
+```id="hex8p2"
           ┌──────────────────────────┐
           │        Adapter           │
           │ (GraphQL / REST / JPA)   │
@@ -37,114 +93,80 @@ This project follows a **layered hexagonal structure**:
 
 ## 📂 Modules
 
-### 1. `model` (Domain Layer)
+### `model` (Domain Layer)
 
-* Contains core business entities
-* No framework dependencies
-* Example:
-
-  * `User.kt`
-
-✅ Pure Kotlin
-❌ No Spring / DB / API logic
+* Core business models
+* Framework-independent
 
 ---
 
-### 2. `application` (Use Cases Layer)
+### `application` (Use Cases)
 
-* Defines **ports (interfaces)** and **use cases**
-* Contains application services implementing business logic
+* Business logic
+* Ports:
 
-#### Ports:
-
-* `port.in` → Use cases (input)
-* `port.out` → External dependencies (output)
-
-#### Services:
-
-* `CreateUserService`
-* `FindUserService`
+  * `port.in` (use cases)
+  * `port.out` (interfaces)
 
 ---
 
-### 3. `adapter` (Infrastructure Layer)
+### `adapter` (Infrastructure)
 
-Implements the ports defined in the application layer.
+* Inbound:
 
-#### Inbound Adapters:
+  * GraphQL
+  * REST
+* Outbound:
 
-* GraphQL endpoints
-* REST controllers
-
-#### Outbound Adapters:
-
-* JPA repositories
-* Persistence mappers
-
-Example:
-
-* `CreateUserEndpoint.kt`
-* `JpaUserRepository.kt`
+  * JPA (database)
 
 ---
 
-### 4. `bootstrap` (Application Entry Point)
+### `bootstrap` (Entry Point)
 
-* Spring Boot startup module
-* Configuration & environment setup
+* Spring Boot startup
+* Configuration
 * Flyway migrations
 * Docker setup
 
-Contains:
-
-* `BootstrapApplication.kt`
-* `application.yml`
-* `db.migration/`
-
 ---
 
-## 🔄 Request Flow
+## 🔄 Example Flow
 
-Example: **Create User**
+**Create User:**
 
-1. Request hits GraphQL/REST controller (`adapter/in`)
-2. Calls `CreateUserUseCase` (port.in)
-3. `CreateUserService` executes business logic
-4. Calls `UserRepository` (port.out)
-5. JPA adapter persists data (`adapter/out`)
-6. Response returned
+1. Request → GraphQL/REST (`adapter`)
+2. → `CreateUserUseCase`
+3. → `CreateUserService`
+4. → `UserRepository`
+5. → JPA Adapter
+6. → Response
 
 ---
 
 ## 🗃️ Database & Migrations
 
-This project uses **Flyway** for database migrations.
+Uses **Flyway**.
 
 Location:
 
-```
+```bash
 bootstrap/src/main/resources/db.migration
 ```
-
-Files:
-
-* `V1__create_users_table.sql`
-* `V2__create_posts_table.sql`
-* `V3__add_email_index_to_users.sql`
 
 ---
 
 ## 🐳 Running Locally
 
-### 1. Start Database
+### Start Database
 
-```
+```bash
 docker-compose -f bootstrap/src/main/resources/docker/docker-compose.dev.yml up
 ```
 
-### 2. Run Application
+### Run Application
 
-```
+```bash
 ./mvnw spring-boot:run -pl bootstrap
 ```
 
@@ -158,9 +180,9 @@ Profiles:
 * `staging`
 * `prod`
 
-Config files:
+Files:
 
-```
+```bash
 application.yml
 application-dev.yml
 application-staging.yml
@@ -171,39 +193,50 @@ application-prod.yml
 
 ## 🧪 Testing
 
-Each module contains its own test suite:
-
-* Unit tests in `model`
-* Application tests in `application`
-* Integration tests in `adapter` and `bootstrap`
-
-Run all tests:
-
-```
+```bash
 ./mvnw test
 ```
 
 ---
 
-## 🎯 Key Benefits
+## 🎯 Why This Template?
 
+* ✅ Clean Architecture (Hexagonal)
+* ✅ Scalable for microservices
 * ✅ Framework-independent domain
-* ✅ Clear separation of concerns
-* ✅ Highly testable
-* ✅ Easy to swap DB / APIs
-* ✅ Scalable structure for large systems
+* ✅ Easy to test
+* ✅ Ready-to-use Flyway + Docker setup
+
+---
+
+## 🛠️ Customization Notes
+
+* Default package:
+
+  ```
+  com.lucienvirecourt.hamlet
+  ```
+* This will be replaced by the setup script
+
+---
+
+## ⚠️ Notes
+
+* macOS & Linux are supported
+* If script fails, check `sed` compatibility
+* Always review changes before committing
 
 ---
 
 ## 🚀 Future Improvements
 
-* Add authentication module
-* Introduce event-driven architecture
-* Add caching layer (Redis)
-* Improve observability (logging + metrics)
+* GitHub Actions CI
+* Authentication module
+* Observability (metrics + logging)
+* Event-driven support
 
 ---
 
 ## 👨‍💻 Author
 
-Built with ❤️ using Kotlin & Spring Boot.
+Template built for scalable backend systems using Kotlin & Spring Boot.

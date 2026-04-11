@@ -1,4 +1,4 @@
-# Hamlet Backend (Hexagonal Architecture Template)
+# Hexagonal Architecture Template
 
 ## 📌 Overview
 

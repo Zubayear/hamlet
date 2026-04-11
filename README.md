@@ -62,7 +62,8 @@ The script will ask for:
 ### 5. Next Steps
 
 ```bash
-./mvnw clean install
+./mvnw clean install -DskipTests -U
+docker-compose -f bootstrap/src/main/resources/docker/docker-compose.dev.yml up
 ./mvnw spring-boot:run -pl bootstrap
 ```
 

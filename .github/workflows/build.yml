@@ -1,0 +1,40 @@
+name: Build & Test
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    name: Build (Maven)
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up JDK 25 (LTS)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+          cache: maven
+
+      - name: Verify formatting (Spotless)
+        run: mvn -B spotless:check
+
+      - name: Build, test, and verify
+        run: mvn -B clean verify
+
+      - name: Cleanup workspace
+        if: always()
+        run: |
+          echo "Cleaning build artifacts..."
+          mvn -B clean
+          rm -rf ~/.m2/repository
+          rm -rf target

@@ -137,18 +137,22 @@
         <groupId>com.diffplug.spotless</groupId>
         <artifactId>spotless-maven-plugin</artifactId>
         <version>2.36.0</version>
-
         <configuration>
-          <kotlin>
-            <ktlint/>
-          </kotlin>
+          <java>
+            <googleJavaFormat>
+              <!-- Latest version can be found here: https://github.com/google/google-java-format/releases -->
+              <version>1.17.0</version>
+              <style>GOOGLE</style>
+            </googleJavaFormat>
+            <lineEndings>UNIX</lineEndings>
+          </java>
         </configuration>
-
         <executions>
           <execution>
             <goals>
               <goal>check</goal>
             </goals>
+            <phase>validate</phase>
           </execution>
         </executions>
       </plugin>
